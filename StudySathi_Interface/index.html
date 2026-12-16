@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySathi | Homework & Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">⬡</span>
+      <span>StudySathi</span>
+    </div>
+    <nav class="navigation" aria-label="Main navigation">
+      <button class="nav-link" data-page="dashboard"><span>◆</span> Dashboard</button>
+      <button class="nav-link active" data-page="tasks"><span>▤</span> Tasks</button>
+      <button class="nav-link" data-page="pomodoro"><span>◷</span> Pomodoro</button>
+      <button class="nav-link" data-page="stats"><span>▥</span> Stats</button>
+    </nav>
+    <div class="sidebar-footer">Your study space ✦</div>
+  </aside>
+
+  <main class="main-content">
+    <section class="page active-page" id="tasks-page">
+      <header class="page-header">
+        <h1>Homework &amp; Tasks</h1>
+        <p>Manage your assignments and deadlines</p>
+      </header>
+
+      <section class="add-card">
+        <h2>Add New Task</h2>
+        <form id="task-form" class="task-form">
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" type="text" placeholder="e.g., Mathematics" required maxlength="35">
+          </div>
+          <div class="field">
+            <label for="task-title">Task Title</label>
+            <input id="task-title" type="text" placeholder="e.g., Chapter 5 Assignment" required maxlength="70">
+          </div>
+          <div class="field">
+            <label for="due-date">Due Date</label>
+            <input id="due-date" type="date" required>
+          </div>
+          <div class="form-actions"><button id="submit-task-button" class="add-button" type="submit"><span>＋</span> Add Task</button><button id="cancel-edit-button" class="secondary-button cancel-edit-button" type="button" hidden>Cancel</button></div>
+        </form>
+      </section>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter-button selected" data-filter="all">All Tasks</button>
+        <button class="filter-button" data-filter="urgent"><i class="dot red"></i> Urgent</button>
+        <button class="filter-button" data-filter="soon"><i class="dot yellow"></i> Soon</button>
+        <button class="filter-button" data-filter="later"><i class="dot green"></i> Later</button>
+        <button class="filter-button" data-filter="completed">✓ Completed</button>
+      </div>
+
+      <section id="task-list" class="task-list" aria-live="polite"></section>
+      <p id="empty-message" class="empty-message" hidden>No tasks in this category. Add a task above!</p>
+    </section>
+
+    <section class="page" id="dashboard-page">
+      <header class="page-header">
+        <h1>Dashboard</h1>
+        <p>A quick overview of your study progress</p>
+      </header>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total Tasks</span><strong id="dash-total">0</strong></article>
+        <article class="stat-card"><span>Completed</span><strong id="dash-completed">0</strong></article>
+        <article class="stat-card"><span>Pending</span><strong id="dash-pending">0</strong></article>
+      </div>
+      <div class="add-card welcome-card">
+        <h2>Welcome to StudySathi ✦</h2>
+        <p>Keep your assignments organized, track deadlines, and make time for focused study sessions.</p>
+        <button class="add-button" data-go-tasks>View My Tasks</button>
+      </div>
+    </section>
+
+    <section class="page" id="pomodoro-page">
+      <header class="page-header">
+        <h1>Pomodoro</h1>
+        <p>Focus on one task at a time</p>
+      </header>
+      <section class="add-card timer-card">
+        <p class="timer-label">FOCUS SESSION</p>
+        <div id="timer-display" class="timer-display">25:00</div>
+        <p id="timer-status" class="timer-status">Ready when you are</p>
+        <div class="timer-actions">
+          <button id="timer-start" class="add-button">Start</button>
+          <button id="timer-reset" class="secondary-button">Reset</button>
+        </div>
+        <p class="timer-note">A standard Pomodoro session is 25 minutes.</p>
+      </section>
+    </section>
+
+    <section class="page" id="stats-page">
+      <header class="page-header">
+        <h1>Study Stats</h1>
+        <p>See how you're progressing</p>
+      </header>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total Tasks</span><strong id="stats-total">0</strong></article>
+        <article class="stat-card"><span>Completed</span><strong id="stats-completed">0</strong></article>
+        <article class="stat-card"><span>Completion Rate</span><strong id="stats-rate">0%</strong></article>
+      </div>
+      <section class="add-card progress-card">
+        <h2>Completion progress</h2>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="progress-caption">Complete a task to start building your progress.</p>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
